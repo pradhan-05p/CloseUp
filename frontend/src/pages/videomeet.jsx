@@ -7,6 +7,7 @@ import VideocamIcon from "@mui/icons-material/Videocam";
 import VideocamOffIcon from "@mui/icons-material/VideocamOff";
 import MicrophoneIcon from "@mui/icons-material/Mic";
 import MicrophoneOffIcon from "@mui/icons-material/MicOff";
+import server from "./environment.js"
 
 import CallEnd from "@mui/icons-material/CallEnd";
 import ScreenShareIcon from "@mui/icons-material/ScreenShare";
@@ -18,7 +19,7 @@ import io from "socket.io-client";
 import styles from "../styles/videoComponent.module.css"
 import stylesChat from "../styles/chatPanel.module.css"
 
-const server_url = "http://localhost:8000";
+const server_url = `${server}`;
 
 const connections = {};
 const peerConfigConnection = {
