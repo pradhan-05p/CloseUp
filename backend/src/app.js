@@ -28,10 +28,7 @@ app.get("/home", (req, res) => {
     return res.json({ "hello": "World" });
 })
 const start = async () => {
-    const connectionDb = await mongoose.connect(process.env.MONGO_URL, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true
-    });
+    const connectionDb = await mongoose.connect(process.env.MONGO_URL);
     console.log(`MONGO HOST CONNECTED : ${connectionDb.connection.host}`);
     server.listen(app.get("port"), () => {
         console.log(`LISTENING ON PORT 8000`);
