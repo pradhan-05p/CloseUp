@@ -1,0 +1,377 @@
+/* ================= AUTHENTICATION PAGE ================= */
+
+.AuthPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: 35px 5%;
+
+    font-family: 'Inter', 'Roboto', sans-serif;
+
+    background: linear-gradient(135deg,
+            #e1e9f4,
+            #dbeafe);
+}
+
+.AuthPage,
+.AuthPage * {
+    box-sizing: border-box;
+}
+
+/* ================= MAIN CONTAINER ================= */
+
+.AuthPage .AuthContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+    max-width: 1100px;
+    min-height: 550px;
+
+    overflow: hidden;
+
+    background-color: #ffffffd9;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 28px;
+
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= LEFT IMAGE PANEL ================= */
+
+.PanelLeft {
+    background-image: url("/pic.jpg");
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-color: #eff6ff;
+
+    min-height: 100%;
+
+    position: relative;
+    overflow: hidden;
+
+    min-height: 100%;
+    background-color: #9ed5e8;
+}
+
+.PanelLeft::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: url("/pic.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    animation: imageZoom 10s ease-in-out infinite;
+}
+
+@keyframes imageZoom {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+/* ================= RIGHT FORM PANEL ================= */
+
+.PanelRight {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 40px;
+}
+
+/* ================= AUTHENTICATION CONTENT ================= */
+
+.AuthItem {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    max-width: 400px;
+
+    gap: 15px;
+
+    text-align: center;
+}
+
+/* ================= WELCOME TEXT ================= */
+
+.AuthItem h1 {
+    margin: 0;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    line-height: 1.5;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: #64748b;
+}
+
+/* ================= CLOSEUP BRAND ================= */
+
+.AuthItem h1 span {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: clamp(3rem, 5vw, 4rem);
+    font-weight: 800;
+
+    line-height: 1.15;
+    letter-spacing: -3px;
+
+    text-transform: none;
+
+    background: linear-gradient(135deg,
+            #2563eb,
+            #0891b2);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ================= LOCK ICON ================= */
+
+.AuthItem .AuthIcon {
+    width: 42px;
+    height: 42px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+/* ================= SIGN IN / SIGN UP ================= */
+
+.FormActions {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    gap: 5px;
+
+    padding: 5px;
+
+    background-color: #e8eef6;
+    border-radius: 12px;
+}
+
+.FormActions button {
+    flex: 1;
+
+    min-height: 38px;
+
+    border-radius: 8px;
+
+    font-weight: 600;
+    font-size: 0.9rem;
+
+    text-transform: none;
+    box-shadow: none;
+}
+
+.FormActions button:global(.MuiButton-text) {
+    color: #64748b;
+}
+
+/* ================= AUTHENTICATION FORM ================= */
+
+.AuthForm {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 15px;
+}
+
+/* Remove default Material UI field margins */
+
+.AuthForm :global(.MuiTextField-root) {
+    margin: 0;
+}
+
+/* ================= INPUT FIELDS ================= */
+
+.AuthForm :global(.MuiOutlinedInput-root) {
+    min-height: 52px;
+
+    border-radius: 10px;
+
+    background-color: #f8fafc;
+
+    transition: background-color 0.2s ease;
+}
+
+.AuthForm :global(.MuiOutlinedInput-root:hover) {
+    background-color: #ffffff;
+}
+
+/* ================= LOGIN / REGISTER BUTTON ================= */
+
+.AuthForm .AuthButton {
+    min-height: 48px;
+
+    margin-top: 5px;
+
+    border-radius: 10px;
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+    text-transform: none;
+
+    background-color: #1976d2;
+
+    box-shadow: none;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.AuthForm .AuthButton:hover {
+    transform: translateY(-2px);
+
+    background-color: #1565c0;
+
+    box-shadow: 0 6px 18px #2563eb30;
+}
+
+/* ================= ERROR MESSAGE ================= */
+
+.Error {
+    margin: 0;
+
+    color: #dc2626;
+
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.Error:empty {
+    display: none;
+}
+
+/* ================= TABLET & MOBILE ================= */
+
+@media (max-width: 768px) {
+
+    .AuthPage {
+        padding: 25px;
+    }
+
+    .AuthPage .AuthContainer {
+        grid-template-columns: 1fr;
+
+        max-width: 500px;
+        min-height: auto;
+
+        border-radius: 22px;
+    }
+
+    .PanelLeft {
+        min-height: 200px;
+    }
+
+    .PanelRight {
+        padding: 30px;
+    }
+
+    .AuthItem h1 span {
+        font-size: 3.5rem;
+    }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 480px) {
+
+    .AuthPage {
+        padding: 15px;
+    }
+
+    .PanelLeft {
+        min-height: 160px;
+    }
+
+    .PanelRight {
+        padding: 25px 20px;
+    }
+
+    .AuthItem {
+        gap: 12px;
+    }
+
+    .AuthItem h1 {
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+    }
+
+    .AuthItem h1 span {
+        font-size: 3rem;
+    }
+
+    .AuthForm {
+        gap: 12px;
+    }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .AuthForm .AuthButton {
+        transition: none;
+    }
+
+    .AuthForm .AuthButton:hover {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .PanelLeft::before,
+    .AuthPage .AuthContainer {
+        animation: none;
+    }
+}
