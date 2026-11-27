@@ -7,7 +7,7 @@ import VideocamIcon from "@mui/icons-material/Videocam";
 import VideocamOffIcon from "@mui/icons-material/VideocamOff";
 import MicrophoneIcon from "@mui/icons-material/Mic";
 import MicrophoneOffIcon from "@mui/icons-material/MicOff";
-import server from "./environment"
+import server from "../environment.js"
 
 import CallEnd from "@mui/icons-material/CallEnd";
 import ScreenShareIcon from "@mui/icons-material/ScreenShare";

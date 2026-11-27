@@ -1,7 +1,7 @@
 import axios from "axios"
 import { createContext, useState } from "react"
 import httpStatus from "http-status";
-import server from "./environment"
+import server from "../environment.js"
 
 export const AuthContext = createContext({});
 
